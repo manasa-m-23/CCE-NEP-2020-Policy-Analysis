@@ -1,230 +1,151 @@
-# CCE-NEP-2020-Policy-Analysis
-A quantitative study examining the relationship between administrative burden, teaching quality and student learning outcomes in the context of CCE implementation under India's NEP 2020.
-Evaluating Continuous Comprehensive Evaluation (CCE) under NEP 2020
+# Evaluating Continuous Comprehensive Evaluation (CCE) under NEP 2020
 
-A Quantitative Study of Administrative Burden, Teaching Quality and Student Learning Outcomes
+[![Research Platform](https://img.shields.io/badge/Platform-The%20LokLens-8c3839)](https://github.com/manasa-m-23/TheLokLens.github.io)
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](CCE_NE%E2%80%8BP_2020_Statistical_Analysis.ipynb)
+[![Report](https://img.shields.io/badge/Report-PDF-2b4743)](CCE%20.pdf)
+[![Year](https://img.shields.io/badge/Published-2026-lightgrey)](#9-research-and-publication)
 
-Research Platform: The LokLens
-Study Area: Mangaluru, Karnataka, India
-Research Design: Quantitative, Cross-sectional and Exploratory
-Sample: 56 teacher-submitted responses
-Tools: Python, Google Colab, Pandas, NumPy, SciPy, Matplotlib and Statsmodels
+### A Quantitative Study of Administrative Burden, Teaching Quality, and Student Learning Outcomes
 
-1. Project Overview
+> **Quick Links:** [Read the Full Paper (PDF)](CCE%20.pdf) · [Open the Statistical Analysis Notebook](CCE_NE%E2%80%8BP_2020_Statistical_Analysis.ipynb)
 
-This research examines the implementation of Continuous Comprehensive Evaluation (CCE) in the context of the assessment reforms envisaged under India's National Education Policy (NEP) 2020.
+| Attribute | Details |
+| :--- | :--- |
+| **Research Platform** | The LokLens |
+| **Study Area** | Mangaluru, Karnataka, India |
+| **Research Design** | Quantitative, Cross-sectional, and Exploratory |
+| **Sample Size** | 56 teacher-submitted responses (32 Government, 24 Private) |
+| **Tools** | Python, Google Colab, Pandas, NumPy, SciPy, Matplotlib, Statsmodels |
 
-Although CCE predates NEP 2020, its principles of continuous assessment, formative feedback and holistic evaluation remain relevant to the policy's broader educational objectives.
+---
 
-The study investigates whether the administrative responsibilities associated with CCE implementation are associated with teachers' perceived teaching quality and selected student learning indicators. It also examines differences between government and private school responses.
+## 1. Project Overview
 
-The research is based on primary survey data collected from teachers working in government and private schools in Mangaluru, Karnataka.
+This research examines the implementation of **Continuous Comprehensive Evaluation (CCE)** in the context of the assessment reforms envisaged under India's **National Education Policy (NEP) 2020**.
 
-2. Research Objectives
+Although CCE predates NEP 2020, its principles of continuous assessment, formative feedback, and holistic evaluation remain central to the policy's broader educational objectives. Using primary survey data collected from teachers in government and private schools in Mangaluru, Karnataka, this study investigates whether the administrative responsibilities associated with CCE implementation are linked to teachers' perceived teaching quality and selected student learning indicators, and examines differences across school types.
 
-The study aims to:
+---
 
-Examine the administrative burden associated with CCE implementation.
+## 2. Research Objectives
 
-Investigate the relationship between administrative burden and perceived teaching quality.
+- Examine the **administrative burden** associated with CCE implementation.
+- Investigate the relationship between **administrative burden** and **perceived teaching quality**.
+- Compare administrative burden and teaching quality between **government and private schools**.
+- Examine associations between teacher-reported measures and **selected student learning indicators**.
+- Explore differences in **teachers' perceptions of CCE** across school types.
 
-Compare administrative burden and teaching quality between government and private schools.
+---
 
-Examine associations between teacher-reported measures and selected student learning indicators.
+## 3. Dataset
 
-Explore differences in teachers' perceptions of CCE across school types.
+The final dataset consists of **56 teacher-submitted responses**:
 
-3. Dataset
+| School Type | Responses | Share |
+| :--- | :---: | :---: |
+| Government | 32 | 57.1% |
+| Private | 24 | 42.9% |
+| **Total** | **56** | **100%** |
 
-The final dataset consists of 56 teacher-submitted responses:
+**Questionnaire Instruments:**
+- **Administrative Burden Scale:** 5 Likert-scale items
+- **Teaching Quality Scale:** 7 Likert-scale items
+- Reported average student score categories
+- Reported student pass-percentage categories
+- Continuing learning difficulties
+- Teachers' perceptions of CCE
 
-School Type
+> **Data Privacy:** Raw individual survey responses are not published in this public repository. All analysis is documented using aggregate statistics and reproducible code to protect respondent privacy.
 
-Responses
+---
 
-Government
+## 4. Methodology & Statistical Techniques
 
-32
+All analyses were conducted in Python using Google Colab. HC3 heteroscedasticity-consistent standard errors were applied in the multiple linear regression model.
 
-Private
+| Technique | Purpose |
+| :--- | :--- |
+| **Descriptive statistics** | Examine distributions and summary measures |
+| **Cronbach's alpha** | Assess internal consistency of questionnaire scales |
+| **Mann–Whitney U test** | Compare government and private school responses |
+| **Spearman's rank correlation** | Examine monotonic associations between variables |
+| **Multiple linear regression (HC3)** | Model teaching quality against administrative burden while controlling for school type |
+| **Chi-square test** | Examine the association between school type and CCE perceptions |
+| **Monte Carlo simulation (100,000 runs)** | Validate the chi-square association using fixed-margin simulated contingency tables |
 
-24
+---
 
-Total
+## 5. Key Findings
 
-56
+### 5.1 Scale Descriptive Statistics & Reliability
 
-The questionnaire included:
+| Measure | Mean (out of 5) | Cronbach's Alpha |
+| :--- | :---: | :---: |
+| **Administrative Burden** | 3.80 / 5 | 0.927 |
+| **Teaching Quality** | 3.13 / 5 | 0.887 |
 
-Administrative Burden Scale: 5 Likert-scale items.
+### 5.2 Administrative Burden and Teaching Quality
+A statistically significant **negative association** was identified between administrative burden and perceived teaching quality:
+- **Spearman's $\rho$:** `-0.586` (`p = 0.000002`)
+- **Multiple Linear Regression (HC3):** Administrative Burden coefficient = `-0.419` (`p = 0.001`, `R² = 0.451`)
 
-Teaching Quality Scale: 7 Likert-scale items.
+### 5.3 Government vs. Private School Comparison
+- Government-school respondents reported **higher administrative burden** and **lower perceived teaching quality** than private-school respondents.
+- **Mann–Whitney U tests** confirmed statistically significant differences in both measures (`p < 0.001`).
 
-Reported average student score categories.
+### 5.4 Student Learning Indicators
+- **Administrative burden vs. reported pass-percentage categories:** negative association (`rho = -0.451`, `p = 0.0005`)
+- **Teaching quality vs. reported pass-percentage categories:** positive association (`rho = 0.403`, `p = 0.0021`)
+- **Teaching quality vs. reported learning difficulties:** negative association (`rho = -0.481`, `p = 0.0002`)
 
-Reported student pass-percentage categories.
+*(Note: These results reflect associations based on teacher-reported indicators, not independently verified student-level outcomes.)*
 
-Continuing learning difficulties.
+### 5.5 Perceptions of CCE
+A corrected fixed-margin Monte Carlo chi-square test (100,000 simulations; `n = 55` after excluding one ambiguous response) found a statistically significant association between school type and teachers' perceptions of CCE:
+- **Chi-square statistic:** `11.7377`
+- **Monte Carlo p-value:** `0.0045`
 
-Teachers' perceptions of CCE.
+---
 
-Data privacy: The original survey responses are not included in this public repository. The analysis is documented using aggregate findings to protect respondent privacy.
+## 6. Research Limitations
 
-4. Methodology and Statistical Techniques
+- The sample consists of **56 teacher-submitted responses** from a single geographical area (Mangaluru, Karnataka).
+- Unique teacher identifiers were not collected; multiple responses from the same teacher cannot be ruled out.
+- Analyses treated responses as independent observations; school-level clustering may affect statistical significance.
+- Student performance indicators were collected in categorical ranges rather than exact student-level scores.
+- The cross-sectional design cannot establish causality.
+- Findings are exploratory and should not be generalized to all schools across India.
 
-The analysis was conducted in Python using Google Colab.
+---
 
-The following statistical methods were employed:
+## 7. Repository Structure
 
-Technique
+```text
+CCE-NEP-2020-Policy-Analysis/
+├── CCE .pdf                                  # Full published research paper
+├── CCE_NE​P_2020_Statistical_Analysis.ipynb   # Python statistical analysis notebook
+└── README.md                                 # Study overview, methodology & findings
+```
 
-Purpose
+---
 
-Descriptive statistics
+## 8. Technologies Used
 
-Examine distributions and summary measures
+`Python` · `Google Colab` · `Pandas` · `NumPy` · `SciPy` · `Matplotlib` · `Statsmodels`
 
-Cronbach's alpha
+---
 
-Assess internal consistency of questionnaire scales
+## 9. Research and Publication
 
-Mann–Whitney U test
+This study is undertaken and published under **The LokLens**, an independent research and publication platform focusing on original research, technology policy, legal developments, and public policy analysis.
 
-Compare government and private school responses
+- **Publisher:** The LokLens
+- **Publication Year:** 2026
 
-Spearman's rank correlation
+---
 
-Examine associations between variables
+## 10. Copyright
 
-Multiple linear regression
+Copyright © 2026 **The LokLens**. All Rights Reserved.
 
-Examine administrative burden and teaching quality while accounting for school type
-
-Chi-square test
-
-Examine the association between school type and CCE perceptions
-
-Monte Carlo simulation
-
-Assess the chi-square association using fixed-margin simulated contingency tables
-
-HC3 heteroscedasticity-consistent standard errors were used in the multiple linear regression model.
-
-5. Key Findings
-
-5.1 Scale Descriptive Statistics
-
-Measure
-
-Mean
-
-Administrative Burden
-
-3.80 / 5
-
-Teaching Quality
-
-3.13 / 5
-
-Cronbach's alpha:
-
-Administrative Burden: 0.927
-
-Teaching Quality: 0.887
-
-5.2 Administrative Burden and Teaching Quality
-
-A negative association was identified between administrative burden and teaching quality:
-
-Spearman's rho: −0.586
-
-p-value: 0.000002
-
-The multiple linear regression model reported:
-
-Administrative Burden coefficient: −0.419
-
-p-value: 0.001
-
-R²: 0.451
-
-5.3 Government and Private School Comparison
-
-Government-school responses reported higher administrative burden and lower perceived teaching quality than private-school responses.
-
-Mann–Whitney U tests indicated statistically significant differences in both measures (p < 0.001).
-
-5.4 Student Learning Indicators
-
-The analysis identified:
-
-A negative association between administrative burden and reported pass-percentage categories (rho = −0.451, p = 0.0005).
-
-A positive association between teaching quality and reported pass-percentage categories (rho = 0.403, p = 0.0021).
-
-A negative association between teaching quality and reported learning difficulties (rho = −0.481, p = 0.0002).
-
-These results represent associations based on teacher-reported data, not independently verified student-level outcomes.
-
-5.5 Perceptions of CCE
-
-A corrected fixed-margin Monte Carlo chi-square test, based on 100,000 simulations, identified a statistically significant association between school type and teachers' perceptions of CCE:
-
-Chi-square statistic: 11.7377
-
-Monte Carlo p-value: 0.0045
-
-One ambiguous response was excluded from this comparison, leaving 55 observations.
-
-6. Research Limitations
-
-The findings should be interpreted in light of the following limitations:
-
-The sample consists of 56 teacher-submitted responses from a limited geographical area.
-
-Unique teacher identifiers were not collected. Multiple responses from the same teacher cannot therefore be ruled out.
-
-The analyses treated responses as independent observations; potential clustering may affect statistical significance.
-
-Student performance indicators were reported in ranges rather than exact student-level scores.
-
-The cross-sectional design does not establish causal relationships.
-
-The findings are exploratory and should not be generalised to all schools in India.
-
-7. Repository Contents
-
-The repository contains the Python-based statistical analysis notebook used for the research.
-
-The notebook documents data preparation, scale construction, descriptive analysis, hypothesis testing, correlation analysis, regression and interpretation of findings.
-
-8. Technologies Used
-
-Python
-
-Google Colab
-
-Pandas
-
-NumPy
-
-SciPy
-
-Matplotlib
-
-Statsmodels
-
-9. Research and Publication
-
-This research is undertaken and published under The LokLens, an independent research and publication platform focusing on original research, technology policy, legal developments and public policy analysis.
-
-Publisher: The LokLens
-Publication Year: 2026
-
-10. Copyright
-
-Copyright © 2026 The LokLens. All Rights Reserved.
-
-The research documentation and original analytical work are published under The LokLens. Reproduction or redistribution should acknowledge the original publication and comply with the applicable copyright and licensing terms.
-
-This repository documents an exploratory empirical study. The reported findings should be interpreted within the stated methodological and data limitations.
+The research documentation and original analytical work are published under The LokLens. Reproduction or redistribution should acknowledge the original publication and comply with applicable copyright and licensing terms. This repository documents an exploratory empirical study; reported findings should be interpreted within the stated methodological and data limitations.
